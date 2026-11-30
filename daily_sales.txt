@@ -1,0 +1,406 @@
+Movie: Batman: The Reborn
+Quantity: 3
+Total Bill (inc Tax): RM 31.80
+---------------------------------
+Movie: Interstellar
+Quantity: 2
+Total Bill (inc Tax): RM 14.84
+---------------------------------
+Movie: Interstellar
+Quantity: 2
+Total Bill (inc Tax): RM 14.84
+---------------------------------
+Movie: Batman(The Reborn)
+Quantity: 2
+Total Bill (inc Tax): RM 10.60
+---------------------------------
+Movie: Interstellar
+Quantity: 1
+Total Bill (inc Tax): RM 7.42
+---------------------------------
+Movie: Dollhouse
+Quantity: 2
+Total Bill (inc Tax): RM ---------------------------------
+Movie: Dollhouse
+Quantity: 3
+Snack: Family Feast (RM 35.0)
+Total Bill (inc Tax): RM ---------------------------------
+Movie: Dollhouse
+Quantity: 3
+Snack: Family Feast (RM 35.0)
+Total Bill (inc Tax): RM 60.42
+---------------------------------
+
+-------------------------------
+Movie: Dollhouse
+Quantity: 1
+Snack: Cheezy Nachos (RM 10.0)
+Total Bill (inc Tax): RM 21.2
+---------------------------------
+Movie: Interstellar
+Quantity: 2
+Snack: Solo Combo (RM 15.0)
+Total Bill (inc Tax): RM 21.2
+---------------------------------
+
+---------------------------------
+Name: aefwfq
+IC Number: 232
+VIP Status: true
+*********************************
+Movie: Dollhouse
+Quantity: 1
+Snack: Caramel Popcorn [L] (RM 12.0)
+Total Bill (inc Tax): RM 18.02
+---------------------------------
+
+---------------------------------
+Name: Fuck you
+IC Number: 123456789
+VIP Status: true
+*********************************
+Movie: Interstellar
+Quantity: 5
+Snack: Family Feast (RM 35.0)
+Total Bill (inc Tax): RM 37.1
+---------------------------------
+
+---------------------------------
+Name: Eman
+IC Number: 3241243141
+VIP Status: true
+*********************************
+
+---------------------------------
+Name: Mother Fucker
+IC Number: 12332413123
+VIP Status: true
+*********************************
+Movie: Interstellar
+Quantity: 2
+Snack: Twin Combo (RM 25.0)
+Total Bill (inc Tax): RM 47.260000000000005
+---------------------------------
+
+---------------------------------
+Thu Jun 18 22:33:05 SGT 2026
+Name: Eman
+IC Number: 23432423423
+VIP Status: true
+*********************************
+Movie: Dollhouse
+Quantity: 2
+Snack: Hotdog (RM 8.0)
+Total Bill (inc Tax): RM 44.04
+---------------------------------
+
+---------------------------------
+Date: Thu Jun 18 22:34:23 SGT 2026
+Name: Yess Fuck
+IC Number: 1231423425
+VIP Status: true
+*********************************
+Movie: Dollhouse
+Quantity: 3
+Snack: Family Feast (RM 35.0)
+Total Bill (inc Tax): RM 89.06
+---------------------------------
+
+---------------------------------
+Date: Thu Jun 18 22:37:05 SGT 2026
+Name: abu
+IC Number: 141341
+VIP Status: true
+*********************************
+Movie: Batman(The Reborn)
+Quantity: 2
+Snack: Caramel Popcorn [L] (RM 12.0)
+Total Bill (inc Tax): RM 22.6
+---------------------------------
+
+---------------------------------
+Date: Tue Jun 23 14:10:16 SGT 2026
+Name: Xenk
+IC Number: 070121140063
+VIP Status: true
+*********************************
+Movie: Batman(The Reborn)
+Quantity: 2
+Snack: Cheezy Nachos (RM 10.0)
+Total Bill (inc Tax): RM 20.6
+---------------------------------
+
+---------------------------------
+Date: Tue Jun 23 15:19:51 SGT 2026
+Name: Eman
+IC Number: 070801012065
+VIP Status: true
+*********************************
+Movie: Batman(The Reborn)
+Quantity: 3
+Snack: Twin Combo (RM 25.0)
+Total Bill (inc Tax): RM 34.54
+---------------------------------
+
+
+---------------------------------
+Date: Thu Jun 25 08:06:16 SGT 2026
+Name: Naim Imran
+IC Number: 070207100273
+VIP Status: true
+*******************
+
+
+---------------------------------
+Date: Thu Jun 25 08:11:57 SGT 2026
+Name: Eman
+IC Number: 070801012065
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Thu Jun 25 09:21:56 SGT 2026
+Name: Hamudd
+IC Number: 070801012065
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Mon Jun 29 14:54:28 SGT 2026
+Name: Eman
+IC Number: 070801012065
+VIP Status: false
+*******************
+Movie: Batman(The Reborn)
+Quantity: 1
+Snack: None (RM 0.0)
+Total Bill (inc Tax): RM 13.78
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 14:54:54 SGT 2026
+Name: Hamud
+IC Number: 9089777389392
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Mon Jun 29 14:55:44 SGT 2026
+Name: Nabil
+IC Number: 23413214252
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Mon Jun 29 14:57:51 SGT 2026
+Name: ddd
+IC Number: 12341424
+VIP Status: true
+*******************
+
+
+---------------------------------
+Date: Mon Jun 29 15:05:08 SGT 2026
+Name: Mud
+IC Number: 2312342314134
+VIP Status: false
+*******************
+Movie: Batman(The Reborn)
+Quantity: 1
+Snack: Buttermilk Chicken (RM 17.0)
+Total Bill (inc Tax): RM 30.78
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 15:07:29 SGT 2026
+Name: man
+IC Number: 123424252
+VIP Status: true
+*******************
+Movie: Dollhouse
+Quantity: 2
+Snack: Cheezy Nachos (RM 10.0)
+Total Bill (inc Tax): RM 23.78
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 16:05:01 SGT 2026
+Name: Nabil
+IC Number: 209309231
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Mon Jun 29 16:06:59 SGT 2026
+Name: Nabil
+IC Number: 121321
+VIP Status: false
+*******************
+Movie: Batman(The Reborn)
+Quantity: 1
+Snack: Solo Combo (RM 15.0)
+Total Bill (inc Tax): RM 28.038
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 16:11:15 SGT 2026
+Name: nabil
+IC Number: 13123
+VIP Status: true
+*******************
+Movie: Batman(The Reborn)
+Quantity: 1
+Snack: None (RM 0.0)
+Total Bill (inc Tax): RM 8.48
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 20:45:12 SGT 2026
+Name: klk
+IC Number: 12342423423423
+VIP Status: false
+*******************
+Movie: Dollhouse
+Quantity: 2
+Ticket Price: RM 13.5
+Snack: Cheezy Sausages (RM 8.5)
+Total Bill (inc Tax): RM 32.879999999999995
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jun 29 20:52:11 SGT 2026
+Name: Ali Bala
+IC Number: 97803229493
+VIP Status: true
+*******************
+Movie: Dollhouse
+Quantity: 2
+Ticket Price: RM 13.5
+Snack: Buttermilk Chicken (RM 17.0)
+Discount: RM 10.0
+Total Bill (inc Tax): RM 35.019999999999996
+---------------------------------
+
+
+---------------------------------
+Date: Mon Jul 06 00:32:40 SGT 2026
+Name: Balqis
+IC Number: 07080129836
+VIP Status: false
+*******************
+
+
+---------------------------------
+Date: Wed Nov 11 23:28:35 MYT 2026
+Name: Eman
+IC Number: 070801012065
+VIP Status: true
+*******************
+Booking ID: B101
+Name: Eman
+Movie: Wonder
+Ticket Quantity: 2
+Ticket Seats: (2,4), (2,5)
+Total Bill (inc Donation): RM 27.44
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:09:59 MYT 2026
+Name: Eman
+IC Number: 0708010120065
+VIP Status: false
+*******************
+Booking ID: B101
+Name: Eman
+Movie: Interstellar
+Ticket Quantity: 2
+Ticket Seats: (E,3), (E,4)
+Total Bill (inc Donation): RM 35.92
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:10:52 MYT 2026
+Name: Hamuid
+IC Number: 070005968532341
+VIP Status: true
+*******************
+Booking ID: B102
+Name: Hamuid
+Movie: Dollhouse
+Ticket Quantity: 2
+Ticket Seats: (B,1), (B,3)
+Total Bill (inc Donation): RM 16.78
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:11:29 MYT 2026
+Name: afiq
+IC Number: 04156786
+VIP Status: true
+*******************
+Booking ID: B103
+Name: afiq
+Movie: Batman(The Reborn)
+Ticket Quantity: 3
+Ticket Seats: (D,1), (D,2), (D,3)
+Total Bill (inc Donation): RM 38.16
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:54:13 MYT 2026
+Name: Eman
+IC Number: 07080021516385
+VIP Status: true
+*******************
+Booking ID: B101
+Name: Eman
+Movie: Batman(The Reborn)
+Ticket Quantity: 2
+Ticket Seats: (A,1), (A,2)
+Total Bill (inc Donation): RM 23.2
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:58:16 MYT 2026
+Name: eman
+IC Number: 68546451
+VIP Status: true
+*******************
+Booking ID: B101
+Name: eman
+Movie: Batman(The Reborn)
+Ticket Quantity: 3
+Ticket Seats: (A,1), (A,2), (A,3)
+Total Bill (inc Donation): RM 41.16
+---------------------------------
+
+
+---------------------------------
+Date: Thu Nov 12 00:59:22 MYT 2026
+Name: hamud
+IC Number: 165486541
+VIP Status: false
+*******************
+Booking ID: B102
+Name: hamud
+Movie: Batman(The Reborn)
+Ticket Quantity: 2
+Ticket Seats: (B,1), (B,2)
+Total Bill (inc Donation): RM 33.8
+---------------------------------
