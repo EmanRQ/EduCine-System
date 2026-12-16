@@ -5,8 +5,8 @@ import java.io.*;
  * Main Class of EduCine: Educational Charity Movie Ticketing and Donation System (SDG 4 & SDG 1)
  * Uses Custom ADT (LinkedList, Queue, Node) by Roslan S. (UiTM)
  * 
- * @author (Nabil, Ahmad Adam, Uqail, Eman)
- * @version (18/06/2026)
+ * @author (Nabil, Ahmad Adam, Rafiq, Eman)
+ * @version (15/12/2026)
  */
 public class EduCineSystem {
     public static void main(String[] args) {
@@ -19,7 +19,8 @@ public class EduCineSystem {
 
     
         LinkedList<BookingNode> charityBookingList = new LinkedList<>();
-        Queue<String> waitlistQueue = new Queue<>();
+        //WaitListQueue waitlistQueue = new WaitListQueue();
+        Queue<WaitListQueue> waitlistQueue = new Queue<>();
         
         loadBookingsFromFile(charityBookingList, "bookings.txt");
 
@@ -418,7 +419,7 @@ public class EduCineSystem {
                                 System.out.println("2. Cancel First Booking");
                                 System.out.print("Enter choice: ");
                                 int manageOpt = in.nextInt();
-
+                                //System.out.print("This section is under mantainence");
                                 if (manageOpt == 1) {
                                     System.out.println("\n--- ALL CHARITY BOOKINGS ---");
                                     if (charityBookingList.isEmpty()) {
@@ -441,11 +442,12 @@ public class EduCineSystem {
                                         
                                         // ---> KEMASKINI FAIL BOOKINGS.TXT SELEPAS TEMPAHAN DIBUANG <---
                                         saveBookingsToFile(charityBookingList, "bookings.txt");
-                                        
+                                        /***
                                         if (!waitlistQueue.isEmpty()) {
                                             String promotedUser = waitlistQueue.dequeue();
                                             System.out.println("Promoted from Waitlist Queue: " + promotedUser);
                                         }
+                                        **/
                                     } else {
                                         System.out.println("Booking list is empty.");
                                     }
