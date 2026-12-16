@@ -19,8 +19,7 @@ public class EduCineSystem {
 
     
         LinkedList<BookingNode> charityBookingList = new LinkedList<>();
-        //WaitListQueue waitlistQueue = new WaitListQueue();
-        Queue<WaitListQueue> waitlistQueue = new Queue<>();
+        WaitListManager waitlistManager = new WaitListManager();
         
         loadBookingsFromFile(charityBookingList, "bookings.txt");
 
@@ -40,7 +39,8 @@ public class EduCineSystem {
                 System.out.println("3. View Promotions & Announcements");
                 System.out.println("4. View Waitlist Queue");
                 System.out.println("5. Admin Interface (Manage Bookings & Prices)");
-                System.out.println("6. Exit");
+                System.out.println("6. Join Waitlist Queue");
+                System.out.println("7. Exit");
                 System.out.print("Enter Choice: ");
                 choice = in.nextInt();
         
@@ -200,12 +200,7 @@ public class EduCineSystem {
                 }
 
                 if (choice == 4) {
-                    System.out.println("\n--- CURRENT WAITLIST QUEUE ---");
-                    if (waitlistQueue.isEmpty()) {
-                        System.out.println("Waitlist queue is currently empty.");
-                    } else {
-                        System.out.println(waitlistQueue.toString());
-                    }
+                    waitlistManager.displayWaitlist();
                 }
 
                 if (choice == 5) {
@@ -442,12 +437,11 @@ public class EduCineSystem {
                                         
                                         // ---> KEMASKINI FAIL BOOKINGS.TXT SELEPAS TEMPAHAN DIBUANG <---
                                         saveBookingsToFile(charityBookingList, "bookings.txt");
-                                        /***
-                                        if (!waitlistQueue.isEmpty()) {
-                                            String promotedUser = waitlistQueue.dequeue();
+                                        
+                                        if (!waitlistManager.isEmpty()) {
+                                            WaitListQueue promotedUser = waitlistManager.promoteNext();
                                             System.out.println("Promoted from Waitlist Queue: " + promotedUser);
                                         }
-                                        **/
                                     } else {
                                         System.out.println("Booking list is empty.");
                                     }
@@ -458,7 +452,43 @@ public class EduCineSystem {
                         System.out.println("Invalid admin credentials!");
                     }
                 }
-            } while (choice != 6);
+
+                if (choice == 6) {
+                    System.out.println("\n--- JOIN WAITLIST QUEUE ---");
+                    displayActiveMovies(movieList);
+                    
+                    in.nextLine();
+                    System.out.print("Enter Name: ");
+                    String waitName = in.nextLine();
+                    
+                    System.out.print("Select movie number: ");
+                    int waitMovieChoice = in.nextInt();
+                    
+                    int waitMovieIndex = -1;
+                    int waitActiveCount = 0;
+                    for (int i = 0; i < movieList.length; i++) {
+                        if (movieList[i] != null) {
+                            waitActiveCount++;
+                            if (waitActiveCount == waitMovieChoice) {
+                                waitMovieIndex = i;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (waitMovieIndex != -1) {
+                        System.out.print("Snack Quantity: ");
+                        int snackQty = in.nextInt();
+                        
+                        System.out.print("Extra Fee (RM): ");
+                        double extraFee = in.nextDouble();
+                        
+                        waitlistManager.addToWaitlist(waitName, movieList[waitMovieIndex].getTitle(), snackQty, extraFee);
+                    } else {
+                        System.out.println("Invalid movie selection!");
+                    }
+                }
+            } while (choice != 7);
             System.out.print("\nThank you for supporting Education for All! Bye-Bye!!<3");
         }
     }
