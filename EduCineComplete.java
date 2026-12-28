@@ -4,19 +4,16 @@ import java.io.*;
 import java.text.DecimalFormat;
 
 /**
- * Complete Main Class of EduCine: Educational Charity Movie Ticketing and Donation System (SDG 4 & SDG 1)
- * Combines the charity booking flow (EduCineSystem) with snack ordering (MovieTicketingSystem),
- * waitlist queue management (WaitListManager) and full admin controls.
- * Uses Custom ADT (LinkedList, Queue, Node) by Roslan S. (UiTM)
+ * Educational Charity Movie Ticketing and Donation System (SDG 4 & SDG 1)
  *
  * @author (Nabil, Ahmad Adam, Rafiq, Eman)
- * @version (16/12/2026)
+ * @version (28/12/2026)
  */
 public class EduCineComplete {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
 
-        // Load lists of Movies and lists of Snack
+        // lists Movies and lists Snack
         Movie[] movieList = MovieLoader.loadMovies("movies.txt");
         Snack[] snackList = Snack.loadSnacks("snacks.txt");
 
@@ -28,12 +25,12 @@ public class EduCineComplete {
         restoreBookedSeats(movieList, charityBookingList);
         int bookingCounter = getNextBookingNumber(charityBookingList);
 
-        System.out.println("WELCOME TO EDU-CINE CHARITY SYSTEM");
+        System.out.println("WELCOME TO EDUCINE MOVIE CHARITY SYSTEM");
         System.out.print("Do you want to start? (Y/N): ");
         String start = in.next();
 
         if (!start.equalsIgnoreCase("Y")) {
-            System.out.println("Thank you for supporting Education for All!");
+            System.out.println("Thank you for using EduCine System!");
             return;
         }
 
@@ -41,12 +38,12 @@ public class EduCineComplete {
         do {
             // Main Menu
             System.out.println("\n========================================");
-            System.out.println("1. Buy Charity Ticket & Donate");
+            System.out.println("1. Buy Ticket & Donate");
             System.out.println("2. View Seat Map");
             System.out.println("3. View Promotions & Announcements");
             System.out.println("4. View Snack Waiting List");
             System.out.println("5. Collect Ready Snack Order");
-            System.out.println("6. Admin Interface (Manage Bookings & Prices)");
+            System.out.println("6. Admin Interface");
             System.out.println("7. Exit");
             System.out.print("Enter Choice: ");
             choice = in.nextInt();
@@ -65,19 +62,20 @@ public class EduCineComplete {
                 int selectedMovieIndex = getMovieIndex(movieList, choiceNum);
                 if (selectedMovieIndex != -1) {
                     movieList[selectedMovieIndex].getHall().displayHall(movieList[selectedMovieIndex].getTitle());
-                } else {
-                    System.out.println("Invalid movie selection!");
+                }
+                else {
+                    System.out.println("Invalid movie selection");
                 }
             }
 
             if (choice == 3) {
                 System.out.println("\n========================================");
-                System.out.println("     EDU-CINE PROMOTIONS & ANNOUNCEMENTS");
+                System.out.println("     EDUCINE PROMOTIONS & ANNOUNCEMENTS");
                 System.out.println("========================================");
                 System.out.println("1. [STUDENT SPECIAL] Get special ticket discounts if you are still called student (automatically applied during checkout)");
-                System.out.println("2. [BUY 1 FREE 1 WEEKEND] Buy any charity screening ticket on Sunday and get a free second ticket for a rural school student!");
-                System.out.println("3. [OUR INITIATIVE] Every ticket purchase directly contributes to building digital libraries for underprivileged kids.");
-                System.out.println("4. [SNACK BAR] Add snacks to your order during checkout. Your snack order gets a countdown timer and appears in the snack waiting list (fast-food style)!");
+                //System.out.println("2. [BUY 1 FREE 1 WEEKEND] Buy any charity screening ticket on Sunday and get a free second ticket for a rural school student!");
+                System.out.println("2. [OUR INITIATIVE] Every ticket purchase directly contributes to building digital libraries for underprivileged kids.");
+                //System.out.println("4. [SNACK BAR] Add snacks to your order during checkout. Your snack order gets a countdown timer and appears in the snack waiting list (fast-food style)!");
                 System.out.println("========================================");
             }
 
@@ -93,11 +91,13 @@ public class EduCineComplete {
                     System.out.println("Movie: " + collectedOrder.getMovieTitle());
                     System.out.println("Snack Quantity: " + collectedOrder.getSnackQty());
                     System.out.println("Total Paid: RM " + collectedOrder.getExtraFee());
-                    System.out.println("Snack order collected! Enjoy your snack.");
-                } else if (waitlistManager.isEmpty()) {
+                    System.out.println("Snack order collected, Enjoy your snack.");
+                }
+                else if (waitlistManager.isEmpty()) {
                     System.out.println("\nSnack waiting list is empty. No order to collect.");
-                } else {
-                    System.out.println("\nThe first order in the queue is not ready yet. Please wait for the timer to finish.");
+                }
+                else {
+                    System.out.println("\nThe first order in the queue is not ready yet. Please be patience.");
                 }
             }
 
@@ -107,10 +107,10 @@ public class EduCineComplete {
         } while (choice != 7);
 
         waitlistManager.stopAllTimers();
-        System.out.print("\nThank you for supporting Education for All! Bye-Bye!!<3");
+        System.out.print("\nThank you for using EduCine System, Bye-Bye!!<3");
     }
 
-    // ---------- TICKET PURCHASE FLOW ----------
+    //TICKET PURCHASE
     public static int processTicketPurchase(Scanner in, Movie[] movieList, Snack[] snackList,
             LinkedList<BookingNode> charityBookingList, WaitListManager waitlistManager, int bookingCounter) {
         System.out.print("Enter Name: ");
@@ -125,7 +125,7 @@ public class EduCineComplete {
 
         Customer cust = makeCustomer(name, ic, vipStatus);
         if (cust == null) {
-            System.out.println("Invalid IC number! Booking cancelled.");
+            System.out.println("Invalid IC number.");
             return bookingCounter;
         }
 
@@ -140,7 +140,7 @@ public class EduCineComplete {
         int selectedMovieIndex = getMovieIndex(movieList, choiceNum);
 
         if (selectedMovieIndex == -1) {
-            System.out.println("Invalid movie selection!");
+            System.out.println("Invalid movie selection");
             return bookingCounter;
         }
 
@@ -149,7 +149,7 @@ public class EduCineComplete {
         System.out.print("Quantity of tickets: ");
         int qty = in.nextInt();
         if (qty <= 0) {
-            System.out.println("Invalid ticket quantity!");
+            System.out.println("Invalid ticket quantity");
             return bookingCounter;
         }
 
@@ -161,7 +161,7 @@ public class EduCineComplete {
 
         CinemaHall selectedHall = selectedMovie.getHall();
 
-        // Seat booking processes
+        // Seat booking
         String bookedSeats = "";
         for (int i = 1; i <= qty; i++) {
             selectedHall.displayHall(selectedMovie.getTitle());
@@ -178,21 +178,24 @@ public class EduCineComplete {
                 if (!selectedHall.bookSeat(r + 1, columnInput)) {
                     System.out.println("Seat occupied!");
                     i--;
-                } else {
+                }
+                else {
                     CinemaHallFile.saveSeat(selectedMovie.getTitle(), rowInput, columnInput, "CinemaHall.txt");
                     if (bookedSeats.equals("")) {
                         bookedSeats = "(" + rowInput + "," + columnInput + ")";
-                    } else {
+                    }
+                    else {
                         bookedSeats += ", (" + rowInput + "," + columnInput + ")";
                     }
                 }
-            } else {
-                System.out.println("Invalid row or column! Please enter Row A-E and Column 1-8.");
+            }
+            else {
+                System.out.println("Invalid row or column, Please enter Row A-E and Column 1-8.");
                 i--;
             }
         }
 
-        // Snack ordering process
+        // Snack ordering
         System.out.print("\nWould you like to add snacks? [Y/N]: ");
         char snackChoice = in.next().toUpperCase().charAt(0);
         double totalSnackPrice = 0;
@@ -221,14 +224,17 @@ public class EduCineComplete {
                         String item = snackList[snackIndex].getSnackName() + " x" + snackQty + " (RM " + subTotal + ")";
                         if (orderedSnack.equals("")) {
                             orderedSnack = item;
-                        } else {
+                        }
+                        else {
                             orderedSnack += ", " + item;
                         }
-                    } else {
-                        System.out.println("Invalid snack quantity!");
                     }
-                } else {
-                    System.out.println("Invalid snack choice!");
+                    else {
+                        System.out.println("Invalid snack quantity");
+                    }
+                }
+                else {
+                    System.out.println("Invalid snack choice");
                 }
             }
             if (orderedSnack.equals("")) {
@@ -242,7 +248,7 @@ public class EduCineComplete {
         double discountTotal = priceBeforeDiscount - finalPrice;
         double tax = finalPrice * 0.06;
 
-        // Round up the total to the nearest ringgit; the round-up goes to charity
+        // Round up the total, the round-up goes to charity
         double totalBeforeRoundUp = Math.round((finalPrice + tax + extraDonation + totalSnackPrice) * 100.0) / 100.0;
         double grandTotal = Math.ceil(totalBeforeRoundUp);
         double roundUp = Math.round((grandTotal - totalBeforeRoundUp) * 100.0) / 100.0;
@@ -275,7 +281,6 @@ public class EduCineComplete {
         saveSaleToFile(bookingID, name, selectedMovie.getTitle(), qty, bookedSeats, orderedSnack,
                        totalSnackPrice, discountTotal, tax, extraDonation, totalBeforeRoundUp, roundUp, grandTotal);
 
-        // Snack order goes into the waiting list with a countdown timer
         if (totalSnackQty > 0) {
             waitlistManager.addToWaitlist(name, selectedMovie.getTitle(), totalSnackQty, totalSnackPrice);
         }
@@ -283,20 +288,22 @@ public class EduCineComplete {
         return bookingCounter;
     }
 
-    // ---------- ADMIN INTERFACE ----------
+    //admin interface
     public static int runAdminInterface(Scanner in, Movie[] movieList, Snack[] snackList,
             LinkedList<BookingNode> charityBookingList, WaitListManager waitlistManager, int bookingCounter) {
+        //Username: admin
+        //Password: admin
         System.out.print("Username: ");
         String username = in.next();
         System.out.print("Password: ");
         String password = in.next();
 
         if (!(username.equals("admin") && password.equals("admin"))) {
-            System.out.println("Invalid admin credentials!");
+            System.out.println("Invalid admin credentials");
             return bookingCounter;
         }
 
-        System.out.println("\n~Welcome Admin!!~");
+        System.out.println("\n~Welcome Admin~");
         int adminChoice = 0;
         do {
             System.out.print("\n========================================");
@@ -306,7 +313,7 @@ public class EduCineComplete {
             System.out.print("\n3. Read & Update Snacks Prices");
             System.out.print("\n4. View & Manage Charity Bookings");
             System.out.print("\n5. Charity Funds (Tabung & Collected Fund)");
-            System.out.print("\n6. Reset Demo Data (Clean Sheet)");
+            System.out.print("\n6. Reset Data");
             System.out.print("\n7. Exit Admin Menu");
             System.out.print("\nEnter Choice: ");
             adminChoice = in.nextInt();
@@ -318,15 +325,20 @@ public class EduCineComplete {
 
                 ReadSalesFile dailyReader = new ReadSalesFile();
                 dailyReader.processFile(date);
-            } else if (adminChoice == 2) {
+            }
+            else if (adminChoice == 2) {
                 runMovieManagement(in, movieList);
-            } else if (adminChoice == 3) {
+            }
+            else if (adminChoice == 3) {
                 runSnackManagement(in, snackList);
-            } else if (adminChoice == 4) {
+            }
+            else if (adminChoice == 4) {
                 runBookingManagement(in, movieList, charityBookingList);
-            } else if (adminChoice == 5) {
+            }
+            else if (adminChoice == 5) {
                 runCharityFunds(in, charityBookingList);
-            } else if (adminChoice == 6) {
+            }
+            else if (adminChoice == 6) {
                 bookingCounter = resetDemoData(in, movieList, charityBookingList, waitlistManager, bookingCounter);
             }
         } while (adminChoice != 7);
@@ -357,11 +369,13 @@ public class EduCineComplete {
                     double newPrice = in.nextDouble();
                     movieList[selectedMovieIndex].setBasePrice(newPrice);
                     MovieLoader.saveMovies(movieList, "movies.txt");
-                    System.out.println("Movie Price Successfully Updated!!!");
-                } else {
+                    System.out.println("Movie Price Successfully Updated");
+                }
+                else {
                     System.out.println("Error, Invalid movie selection");
                 }
-            } else if (adminMovieChoice == 2) {
+            }
+            else if (adminMovieChoice == 2) {
                 int emptySlot = getFirstEmptyMovieSlot(movieList);
                 if (emptySlot != -1) {
                     in.nextLine();
@@ -372,11 +386,13 @@ public class EduCineComplete {
 
                     movieList[emptySlot] = new Movie(newTitle, newPrice);
                     MovieLoader.saveMovies(movieList, "movies.txt");
-                    System.out.println("New movie successfully added!");
-                } else {
+                    System.out.println("New movie successfully added");
+                }
+                else {
                     System.out.println("Movie list is full!");
                 }
-            } else if (adminMovieChoice == 3) {
+            }
+            else if (adminMovieChoice == 3) {
                 System.out.println("\n--- DELETE MOVIE ---");
                 displayActiveMovies(movieList);
                 System.out.print("Choose movie number to delete: ");
@@ -388,7 +404,8 @@ public class EduCineComplete {
                     movieList[targetIndex] = null;
                     MovieLoader.saveMovies(movieList, "movies.txt");
                     System.out.println("Movie list updated successfully!");
-                } else {
+                }
+                else {
                     System.out.println("Invalid selection!");
                 }
             }
@@ -418,10 +435,12 @@ public class EduCineComplete {
                     snackList[sIdx] = new Snack(snackList[sIdx].getSnackName(), newPrice);
                     Snack.saveSnacks(snackList, "snacks.txt");
                     System.out.println("Price updated");
-                } else {
+                }
+                else {
                     System.out.println("Invalid selection");
                 }
-            } else if (adminSnackChoice == 2) {
+            }
+            else if (adminSnackChoice == 2) {
                 int emptySlot = getFirstEmptySnackSlot(snackList);
                 if (emptySlot != -1) {
                     in.nextLine();
@@ -433,10 +452,12 @@ public class EduCineComplete {
                     snackList[emptySlot] = new Snack(newName, newPrice);
                     Snack.saveSnacks(snackList, "snacks.txt");
                     System.out.println("Snack added");
-                } else {
+                }
+                else {
                     System.out.println("Snack list full");
                 }
-            } else if (adminSnackChoice == 3) {
+            }
+            else if (adminSnackChoice == 3) {
                 displayActiveSnacks(snackList);
                 System.out.print("Choose Snack to remove: ");
                 int sNum = in.nextInt();
@@ -446,7 +467,8 @@ public class EduCineComplete {
                     snackList[sIdx] = null;
                     Snack.saveSnacks(snackList, "snacks.txt");
                     System.out.println("Snack Removed Successfully");
-                } else {
+                }
+                else {
                     System.out.println("Invalid selection.");
                 }
             }
@@ -464,7 +486,8 @@ public class EduCineComplete {
             System.out.println("\n--- ALL CHARITY BOOKINGS ---");
             if (charityBookingList.isEmpty()) {
                 System.out.println("No bookings recorded yet.");
-            } else {
+            }
+            else {
                 double totalFunds = 0;
                 BookingNode currentBooking = charityBookingList.getFirst();
                 while (currentBooking != null) {
@@ -475,24 +498,24 @@ public class EduCineComplete {
                 }
                 System.out.println("Total Educational Funds Raised: RM " + totalFunds);
             }
-        } else if (manageOpt == 2) {
+        }
+        else if (manageOpt == 2) {
             BookingNode removed = charityBookingList.removeFirst();
             if (removed != null) {
                 System.out.println("Successfully removed booking ID: " + removed.bookingID);
 
-                // Release seats back to the hall and remove them from CinemaHall.txt
                 releaseSeats(movieList, removed);
                 System.out.println("Seats released: " + removed.ticketSeat + " (" + removed.movieTitle + ")");
 
-                // Update bookings.txt after booking is removed
                 saveBookingsToFile(charityBookingList, "bookings.txt");
-            } else {
+            }
+            else {
                 System.out.println("Booking list is empty.");
             }
         }
     }
 
-    // ---------- CHARITY FUNDS ----------
+    // charity funds
     public static void runCharityFunds(Scanner in, LinkedList<BookingNode> charityBookingList) {
         DecimalFormat df = new DecimalFormat("#,##0.00");
         int fundChoice = 0;
@@ -519,7 +542,8 @@ public class EduCineComplete {
                 System.out.println("\n--- CHARITY TABUNG (ROUND-UP) ---");
                 System.out.println("Bookings with round-up: " + roundUpBookings);
                 System.out.println("Total Charity Tabung collected: RM " + df.format(totalTabung));
-            } else if (fundChoice == 2) {
+            }
+            else if (fundChoice == 2) {
                 double totalCollected = 0;
                 double totalDonations = 0;
                 double totalRoundUp = 0;
@@ -543,10 +567,10 @@ public class EduCineComplete {
         } while (fundChoice != 3);
     }
 
-    // ---------- RESET DEMO DATA ----------
+    // reset data
     public static int resetDemoData(Scanner in, Movie[] movieList, LinkedList<BookingNode> charityBookingList,
             WaitListManager waitlistManager, int currentCounter) {
-        System.out.print("Reset demo data? This clears all seats, bookings, bookings.txt, CinemaHall.txt and the snack waiting list. (Y/N): ");
+        System.out.print("Reset data? This will clears all seats, bookings, bookings.txt, CinemaHall.txt and the snack waiting list. (Y/N): ");
         String confirm = in.next();
 
         if (!confirm.equalsIgnoreCase("Y")) {
@@ -565,27 +589,30 @@ public class EduCineComplete {
         saveBookingsToFile(charityBookingList, "bookings.txt");
         waitlistManager.clearAll();
 
-        System.out.println("Demo data reset complete! All seats are available, bookings are empty and snack waiting list is cleared.");
-        System.out.println("Next booking ID starts from B101. (daily_sales.txt is kept as sales history.)");
+        System.out.println("Data reset complete.");
+        //return 101 as bookID start B101
         return 101;
     }
 
-    // ---------- HELPER METHODS ----------
+    //customer type
     public static Customer makeCustomer(String name, String ic, boolean vipStatus) {
         try {
             int birthYear = Integer.parseInt(ic.substring(0, 2));
             if (birthYear <= 26) {
                 birthYear += 2000;
-            } else {
+            }
+            else {
                 birthYear += 1900;
             }
             int age = 2026 - birthYear;
 
             if (age <= 21) {
                 return new StudentCustomer(name, ic, vipStatus);
-            } else if (age >= 60) {
+            }
+            else if (age >= 60) {
                 return new SeniorCustomer(name, ic, vipStatus);
-            } else {
+            }
+            else {
                 return new NormalCustomer(name, ic, vipStatus);
             }
         } catch (Exception e) {
@@ -667,7 +694,6 @@ public class EduCineComplete {
                     max = number;
                 }
             } catch (Exception e) {
-                // ignore malformed booking ID
             }
             current = bookingList.getNext();
         }
@@ -719,7 +745,7 @@ public class EduCineComplete {
         }
     }
 
-    // ---------- FILE HANDLING ----------
+    // IO File
     public static void saveCustomerToFile(String name, String ic, boolean vipStatus) {
         try {
             FileWriter fw = new FileWriter("daily_sales.txt", true);
@@ -789,7 +815,6 @@ public class EduCineComplete {
                     BookingNode node = null;
 
                     if (line.contains("|")) {
-                        // New pipe-delimited format (safe because names/seats can contain commas)
                         String[] parts = line.split("\\|");
                         if (parts.length >= 7) {
                             String bID = parts[0];
@@ -805,8 +830,8 @@ public class EduCineComplete {
                             }
                             node = new BookingNode(bID, name, movie, qty, seats, donation, totalPaid, roundUp);
                         }
-                    } else {
-                        // Legacy comma-delimited format, seat values like (A,1) contain commas
+                    }
+                    else {
                         String[] parts = line.split(",");
                         if (parts.length >= 7) {
                             String bID = parts[0];
@@ -827,7 +852,6 @@ public class EduCineComplete {
                             node = new BookingNode(bID, name, movie, qty, seats.toString(), donation, totalPaid);
                         }
                     }
-
                     if (node != null) {
                         list.addLast(node);
                     }

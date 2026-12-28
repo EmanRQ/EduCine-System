@@ -18,12 +18,15 @@ public class WaitListQueue {
     public String getCustomerName() { 
         return this.customerName; 
     }
+    
     public String getMovieTitle() { 
         return this.movieTitle; 
     }
+    
     public int getSnackQty() { 
         return this.snackQty; 
     }
+    
     public double getExtraFee() { 
         return this.extraFee; 
     }
@@ -32,12 +35,15 @@ public class WaitListQueue {
     public void setCustomerName(String customerName) { 
         this.customerName = customerName; 
     }
+    
     public void setMovieTitle(String movieTitle) { 
         this.movieTitle = movieTitle; 
     }
+    
     public void setSnackQty(int snackQty) { 
         this.snackQty = snackQty; 
     }
+    
     public void setExtraFee(double extraFee) { 
         this.extraFee = extraFee; 
     }

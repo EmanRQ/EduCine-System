@@ -28,7 +28,6 @@ public class SnackWaitTimer {
         this.done = false;
     }
 
-    // start the countdown in the background (only called once per order)
     public void start() {
         if (this.started) {
             return;

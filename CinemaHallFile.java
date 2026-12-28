@@ -1,15 +1,6 @@
 import java.io.*;
 import java.util.*;
 
-/**
- * Handles saving, loading, releasing and clearing booked cinema seats in
- * CinemaHall.txt so that seat availability is persistent between program runs.
- * File format (one booked seat per line): MovieTitle|Row|Column
- * Example: Wonder|A|1
- *
- * @author (Nabil, Ahmad Adam, Rafiq, Eman)
- * @version (28/12/2026)
- */
 public class CinemaHallFile {
     // mark booked seats from CinemaHall.txt onto the halls of the loaded movies
     public static void loadSeats(Movie[] movieList, String filename) {
@@ -108,10 +99,10 @@ public class CinemaHallFile {
         }
     }
 
-    // empty CinemaHall.txt (used for reset demo data)
+    // empty CinemaHall.txt (used for reset data)
     public static void clearSeats(String filename) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
-            // empty file = clean sheet
+            // empty the file
         } catch (IOException e) {
             System.out.println("Error clearing seats file: " + e.getMessage());
         }

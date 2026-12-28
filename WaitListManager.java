@@ -1,13 +1,3 @@
-/**
- * Manages the snack waiting list queue using the custom Queue ADT.
- * Every snack order is queued as a WaitListQueue entry and served in FIFO order:
- * only the front waiting order's SnackWaitTimer runs at a time, and the next
- * order's timer starts when the previous one becomes ready.
- * Completed orders are collected using dequeue() through collectReadyOrder().
- *
- * @author (Nabil, Ahmad Adam, Rafiq, Eman)
- * @version (28/12/2026)
- */
 public class WaitListManager {
     private Queue<WaitListQueue> waitlistQueue;
     private ArrayList<WaitListQueue> orderList;
@@ -24,7 +14,6 @@ public class WaitListManager {
         this.orderCounter = 0;
     }
 
-    // add a new snack order to the back of the waiting list
     public WaitListQueue addToWaitlist(String customerName, String movieTitle, int snackQty, double extraFee) {
         WaitListQueue entry = new WaitListQueue(customerName, movieTitle, snackQty, extraFee);
         this.waitlistQueue.enqueue(entry);
@@ -176,12 +165,10 @@ public class WaitListManager {
         this.orderCounter = 0;
     }
 
-    // accessor
     public boolean isEmpty() {
         return this.waitlistQueue.isEmpty();
     }
 
-    // accessor
     public int getTotalWaitlisted() {
         return this.totalWaitlisted;
     }
