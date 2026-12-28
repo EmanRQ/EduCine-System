@@ -6,28 +6,39 @@ import java.util.TimerTask;
  * Waits according to WaitListQueue.calculateWaitSeconds() and marks the order
  * as ready when the countdown reaches zero (like a fast-food order number).
  * Uses java.util.Timer like CountdownExample.
+ * Timers are started sequentially in FIFO order by WaitListManager.
  *
  * @author (Nabil, Ahmad Adam, Rafiq, Eman)
- * @version (16/12/2026)
+ * @version (28/12/2026)
  */
 public class SnackWaitTimer {
     private WaitListQueue order;
+    private WaitListManager manager;
     private int secondsLeft;
+    private boolean started;
     private boolean done;
     private Timer timer;
 
     // normal constructor
-    public SnackWaitTimer(WaitListQueue order) {
+    public SnackWaitTimer(WaitListQueue order, WaitListManager manager) {
         this.order = order;
+        this.manager = manager;
         this.secondsLeft = order.calculateWaitSeconds();
+        this.started = false;
         this.done = false;
     }
 
-    // start the countdown in the background
+    // start the countdown in the background (only called once per order)
     public void start() {
+        if (this.started) {
+            return;
+        }
+        this.started = true;
+
         if (this.secondsLeft <= 0) {
             this.done = true;
             System.out.println("\n[SNACK READY] " + this.order.getCustomerName() + "'s snack order is ready for collection!");
+            this.manager.onOrderFinished(this);
             return;
         }
 
@@ -41,6 +52,7 @@ public class SnackWaitTimer {
                         done = true;
                         timer.cancel();
                         System.out.println("\n[SNACK READY] " + order.getCustomerName() + "'s snack order is ready for collection! (" + order.getSnackQty() + " snack(s), RM " + order.getExtraFee() + ")");
+                        manager.onOrderFinished(SnackWaitTimer.this);
                     }
                 }
             }
@@ -57,17 +69,23 @@ public class SnackWaitTimer {
         }
     }
 
-    // accessor
+    // accessors
     public int getSecondsLeft() {
         return this.secondsLeft;
     }
 
-    // accessor
+    public boolean isStarted() {
+        return this.started;
+    }
+
+    public boolean isRunning() {
+        return this.started && !this.done;
+    }
+
     public boolean isDone() {
         return this.done;
     }
 
-    // accessor
     public WaitListQueue getOrder() {
         return this.order;
     }

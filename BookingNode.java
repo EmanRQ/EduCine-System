@@ -6,8 +6,13 @@ public class BookingNode {
     String ticketSeat;
     double donationAmount;
     double totalPaid;
+    double roundUpAmount;
 
     public BookingNode(String bookingID, String customerName, String movieTitle, int tickets,String ticketSeat, double donationAmount, double totalPaid) {
+        this(bookingID, customerName, movieTitle, tickets, ticketSeat, donationAmount, totalPaid, 0.0);
+    }
+
+    public BookingNode(String bookingID, String customerName, String movieTitle, int tickets, String ticketSeat, double donationAmount, double totalPaid, double roundUpAmount) {
         this.bookingID = bookingID;
         this.customerName = customerName;
         this.movieTitle = movieTitle;
@@ -15,6 +20,7 @@ public class BookingNode {
         this.ticketSeat = ticketSeat;
         this.donationAmount = donationAmount;
         this.totalPaid = totalPaid;
+        this.roundUpAmount = roundUpAmount;
     }
 
     public String toString() {

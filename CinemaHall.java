@@ -47,10 +47,34 @@ public class CinemaHall {
     }
     
     public boolean bookSeat(int r, int c) {
+        if (r < 1 || r > 5 || c < 1 || c > 8) {
+            return false;
+        }
         if (seats[r-1][c-1] == 'X') {
             return false;
         }
         seats[r-1][c-1] = 'X';
         return true;
+    }
+
+    // release a booked seat (used when a booking is cancelled)
+    public boolean releaseSeat(int r, int c) {
+        if (r < 1 || r > 5 || c < 1 || c > 8) {
+            return false;
+        }
+        if (seats[r-1][c-1] == 'O') {
+            return false;
+        }
+        seats[r-1][c-1] = 'O';
+        return true;
+    }
+
+    // clear all seats back to available (used for reset demo data)
+    public void resetHall() {
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 8; j++) {
+                seats[i][j] = 'O';
+            }
+        }
     }
 }
