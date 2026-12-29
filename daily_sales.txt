@@ -419,3 +419,24 @@ Ticket Quantity: 1
 Ticket Seats: (A,1)
 Total Bill (inc Donation): RM 18.02
 ---------------------------------
+
+
+---------------------------------
+Date: Tue Dec 29 17:03:25 SGT 2026
+Name: roslan
+IC Number: 840086087
+VIP Status: true
+*******************
+Booking ID: B122
+Name: roslan
+Movie: Batman(The Reborn)
+Ticket Quantity: 2
+Ticket Seats: (A,3), (A,4)
+Snack: Buttermilk Chicken x2 (RM 34.0) (Total RM 34.0)
+Discount: RM 10.0
+Tax: RM 1.44
+Extra Donation: RM 5.0
+Total Before Round-Up: RM 64.44
+Charity Round-Up: RM 0.56
+Total Bill (inc Donation & Round-Up): RM 65.0
+---------------------------------

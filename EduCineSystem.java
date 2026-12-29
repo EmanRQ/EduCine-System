@@ -550,7 +550,7 @@ public class EduCineSystem {
         }
     }
 
-    // Search a booking by Booking ID using LinkedList traversal
+    // Search booking using bookingID
     public static BookingNode findBookingById(LinkedList<BookingNode> list, String bookingId) {
         BookingNode current = list.getFirst();
         while (current != null) {
@@ -562,7 +562,7 @@ public class EduCineSystem {
         return null;
     }
 
-    // Remove a booking by chosen Booking ID using custom LinkedList operations
+    // Remove booking using bookingID
     public static BookingNode removeBookingById(LinkedList<BookingNode> list, String bookingId) {
         LinkedList<BookingNode> tempList = new LinkedList<>();
         BookingNode removed = null;
