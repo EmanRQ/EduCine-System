@@ -478,7 +478,9 @@ public class EduCineSystem {
     public static void runBookingManagement(Scanner in, Movie[] movieList, LinkedList<BookingNode> charityBookingList) {
         System.out.println("\n--- CHARITY BOOKING MANAGEMENT ---");
         System.out.println("1. Display All Bookings & Total Funds");
-        System.out.println("2. Cancel First Booking");
+        System.out.println("2. Search Booking by Booking ID");
+        System.out.println("3. Cancel First Booking");
+        System.out.println("4. Cancel Booking by Booking ID");
         System.out.print("Enter choice: ");
         int manageOpt = in.nextInt();
 
@@ -500,6 +502,18 @@ public class EduCineSystem {
             }
         }
         else if (manageOpt == 2) {
+            System.out.print("Enter Booking ID to search (Example: B102): ");
+            String searchId = in.next().trim();
+            BookingNode found = findBookingById(charityBookingList, searchId);
+            if (found != null) {
+                System.out.println("\n--- BOOKING FOUND ---");
+                System.out.println(found);
+            }
+            else {
+                System.out.println("Booking ID '" + searchId + "' not found.");
+            }
+        }
+        else if (manageOpt == 3) {
             BookingNode removed = charityBookingList.removeFirst();
             if (removed != null) {
                 System.out.println("Successfully removed booking ID: " + removed.bookingID);
@@ -513,6 +527,68 @@ public class EduCineSystem {
                 System.out.println("Booking list is empty.");
             }
         }
+        else if (manageOpt == 4) {
+            System.out.print("Enter Booking ID to cancel/remove (Example: B102): ");
+            String cancelId = in.next().trim();
+            BookingNode removed = removeBookingById(charityBookingList, cancelId);
+            if (removed != null) {
+                System.out.println("Successfully removed booking ID: " + removed.bookingID);
+                System.out.println("Removed booking details:");
+                System.out.println(removed);
+
+                releaseSeats(movieList, removed);
+                System.out.println("Seats released: " + removed.ticketSeat + " (" + removed.movieTitle + ")");
+
+                saveBookingsToFile(charityBookingList, "bookings.txt");
+            }
+            else {
+                System.out.println("Booking ID '" + cancelId + "' not found. Nothing removed.");
+            }
+        }
+        else {
+            System.out.println("Invalid choice!");
+        }
+    }
+
+    // Search a booking by Booking ID using LinkedList traversal
+    public static BookingNode findBookingById(LinkedList<BookingNode> list, String bookingId) {
+        BookingNode current = list.getFirst();
+        while (current != null) {
+            if (current.bookingID.equalsIgnoreCase(bookingId)) {
+                return current;
+            }
+            current = list.getNext();
+        }
+        return null;
+    }
+
+    // Remove a booking by chosen Booking ID using custom LinkedList operations
+    public static BookingNode removeBookingById(LinkedList<BookingNode> list, String bookingId) {
+        LinkedList<BookingNode> tempList = new LinkedList<>();
+        BookingNode removed = null;
+        BookingNode current = list.getFirst();
+
+        while (current != null) {
+            if (removed == null && current.bookingID.equalsIgnoreCase(bookingId)) {
+                removed = current;
+            }
+            else {
+                tempList.addLast(current);
+            }
+            current = list.getNext();
+        }
+
+        if (removed == null) {
+            return null;
+        }
+
+        list.clear();
+        BookingNode node = tempList.getFirst();
+        while (node != null) {
+            list.addLast(node);
+            node = tempList.getNext();
+        }
+        return removed;
     }
 
     // charity funds
